@@ -1,0 +1,21 @@
+seed: 42
+
+tickers:
+  - USO
+  - XLE
+  - LMT
+  - ITA
+  - GLD
+  - JETS
+
+dates:
+  start: "2019-09-01"
+  end: "2026-12-31"
+
+fred_series:
+  vix: VIXCLS          # CBOE Volatility Index
+  brent: DCOILBRENTEU  # Brent crude, USD per barrel
+
+paths:
+  raw: data/raw
+  processed: data/processed
