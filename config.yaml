@@ -19,3 +19,12 @@ fred_series:
 paths:
   raw: data/raw
   processed: data/processed
+
+market:
+  timezone: America/New_York
+  news_cutoff: "15:30"
+
+gdelt:
+  monthly_budget_gb: 950
+  headlines_per_day: 20
+  themes: [ARMEDCONFLICT, MILITARY, TERROR, SANCTIONS, CEASEFIRE, BLOCKADE, ENV_OIL, ECON_OILPRICE]
