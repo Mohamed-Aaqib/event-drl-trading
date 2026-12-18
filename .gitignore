@@ -1,6 +1,6 @@
 .venv/
 .env
-data/
+/data/
 __pycache__/
 coding_agent_1wk.md
 docs/

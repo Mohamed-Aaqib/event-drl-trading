@@ -28,3 +28,21 @@ gdelt:
   monthly_budget_gb: 950
   headlines_per_day: 20
   themes: [ARMEDCONFLICT, MILITARY, TERROR, SANCTIONS, CEASEFIRE, BLOCKADE, ENV_OIL, ECON_OILPRICE]
+
+env:
+  window: 20
+  cost_bps: 10
+  episode_len: 252
+
+backtest:
+  test_years: [2024, 2025, 2026]
+
+baselines:
+  momentum_lookback: 126
+
+features:
+  fred_lag_days: 1
+
+# "price" means no news, not no market data: VIX and Brent stay in every arm so the arms differ only by news
+arms:
+  price: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5]
