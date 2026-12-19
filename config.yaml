@@ -43,6 +43,18 @@ baselines:
 features:
   fred_lag_days: 1
 
+gdelt_features:
+  z_window: 252
+  z_min_periods: 60
+
+labels:
+  dir: labels
+  n_sample: 1500
+  n_gold: 100
+  classes: [escalation, supply_disruption, sanctions, ceasefire, other]
+
 # "price" means no news, not no market data: VIX and Brent stay in every arm so the arms differ only by news
 arms:
   price: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5]
+  gdelt: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5,
+          g_tone_z, g_gold_z, g_conflict_z, g_sanction_z, g_volume_z]

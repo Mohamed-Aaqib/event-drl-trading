@@ -5,14 +5,14 @@ import pytest
 from src.config import CONFIG, ROOT
 from src.env.timing import backtest, tradable_mask
 from src.env.trading_env import fit_scaler
-from src.features.panel import build_panel
+from src.features.panel import arm_cols, build_panel
 from tests.synth import COLS, TEST_END, TEST_START, TRAIN_START, TZ, W, make_env, synthetic
 
 CUT = pd.Timestamp("2022-03-15")
 
 
 def test_trade_happens_after_decision():
-    _, _, p = synthetic()
+    *_, p = synthetic()
     t = p.dropna(subset=["ret_next"])
     assert (t["close_ts"] < t["entry_ts"]).all()
     assert (t["entry_ts"] < t["exit_ts"]).all()
@@ -20,23 +20,25 @@ def test_trade_happens_after_decision():
 
 
 def test_fred_published_before_decision_day():
-    _, _, p = synthetic()
+    *_, p = synthetic()
     assert (p["fred_obs_date"] < p["date"]).all()
 
 
 def test_features_ignore_the_future():
     # truncating the raw inputs must leave every earlier feature untouched; centred windows,
     # back-fills or full-sample normalisation would all break this
-    prices, fred, full = synthetic()
-    cut = build_panel(prices[prices["date"] <= CUT], fred[fred["obs_date"] <= CUT.tz_localize("UTC")])
-    cols = COLS + ["mom_sig", "fred_obs_date"]
+    prices, fred, events, full = synthetic()
+    cut_utc = CUT.tz_localize("UTC")
+    cut = build_panel(prices[prices["date"] <= CUT], fred[fred["obs_date"] <= cut_utc],
+                      events[events["bucket_day"] <= cut_utc])
+    cols = arm_cols() + ["mom_sig", "fred_obs_date"]
     a = full[full["date"] <= CUT].set_index(["ticker", "date"])[cols]
     b = cut.set_index(["ticker", "date"])[cols]
     pd.testing.assert_frame_equal(a, b)
 
 
 def test_train_labels_end_before_test_starts():
-    _, _, p = synthetic()
+    *_, p = synthetic()
     for _, g in p.groupby("ticker"):
         g = g.sort_values("date").reset_index(drop=True)
         tr = g[tradable_mask(g, TRAIN_START, TEST_START, W)]
@@ -46,10 +48,10 @@ def test_train_labels_end_before_test_starts():
 
 
 def test_env_never_reads_the_future():
-    prices, fred, pa = synthetic()
+    prices, fred, events, pa = synthetic()
     shocked = prices.copy()
     shocked.loc[shocked["date"] > CUT, ["open", "high", "low", "close"]] *= 1.5
-    pb = build_panel(shocked, fred)
+    pb = build_panel(shocked, fred, events)
     scaler = fit_scaler(pa, COLS, TRAIN_START, TEST_START)
 
     def rollout(panel):

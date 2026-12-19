@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import CONFIG, ROOT
+from src.features.gdelt_daily import gdelt_features
 
 RAW = ROOT / CONFIG["paths"]["raw"]
 PROCESSED = ROOT / CONFIG["paths"]["processed"]
@@ -16,6 +17,10 @@ def _naive_day(s: pd.Series) -> pd.Series:
     if s.dt.tz is not None:
         s = s.dt.tz_convert("UTC").dt.tz_localize(None)
     return s.dt.normalize().astype("datetime64[ns]")
+
+
+def arm_cols(cfg: dict = CONFIG) -> list[str]:
+    return list(dict.fromkeys(c for cols in cfg["arms"].values() for c in cols))
 
 
 def add_price_features(prices: pd.DataFrame, mom_lookback: int) -> pd.DataFrame:
@@ -65,10 +70,27 @@ def add_macro_features(df: pd.DataFrame, fred: pd.DataFrame, lag_days: int) -> p
     return out.sort_values(["ticker", "date"]).reset_index(drop=True)
 
 
-def build_panel(prices: pd.DataFrame, fred: pd.DataFrame, cfg: dict = CONFIG) -> pd.DataFrame:
+def add_gdelt_features(df: pd.DataFrame, events: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    ev = events.copy()
+    ev["bucket_day"] = _naive_day(ev["bucket_day"])
+    g = cfg["gdelt_features"]
+    feats = gdelt_features(ev, df["date"], g["z_window"], g["z_min_periods"])
+    out = df.merge(feats, on="date", how="left")
+    # GDELT has outages (mid-June 2025 is the big one); once the z-scores have warmed up, a missing day
+    # reads as "nothing unusual" (z = 0) so no arm loses trading days, and no future value is borrowed
+    cols = [c for c in feats.columns if c != "date"]
+    live = out["date"] >= feats.dropna()["date"].min()
+    out.loc[live, cols] = out.loc[live, cols].fillna(0.0)
+    return out
+
+
+def build_panel(prices: pd.DataFrame, fred: pd.DataFrame, events: pd.DataFrame,
+                cfg: dict = CONFIG) -> pd.DataFrame:
     df = add_price_features(prices, cfg["baselines"]["momentum_lookback"])
     df = add_macro_features(df, fred, cfg["features"]["fred_lag_days"])
-    feats = cfg["arms"]["price"]
+    df = add_gdelt_features(df, events, cfg)
+    feats = arm_cols(cfg)
+    # every arm trades exactly the same rows, so a later-starting news feature trims the price arm too
     df = df.dropna(subset=feats + ["mom_sig"]).reset_index(drop=True)
     return df[KEEP + [c for c in feats if c not in KEEP]]
 
@@ -78,10 +100,11 @@ def load_panel() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    panel = build_panel(pd.read_parquet(RAW / "prices.parquet"), pd.read_parquet(RAW / "fred.parquet"))
+    panel = build_panel(pd.read_parquet(RAW / "prices.parquet"), pd.read_parquet(RAW / "fred.parquet"),
+                        pd.read_parquet(RAW / "gdelt_events_daily_full.parquet"))
     PROCESSED.mkdir(parents=True, exist_ok=True)
     out = PROCESSED / "panel.parquet"
     panel.to_parquet(out, index=False)
     print(panel.groupby("ticker").agg(rows=("date", "size"), start=("date", "min"), end=("date", "max")))
-    print(panel[CONFIG["arms"]["price"]].describe().T[["mean", "std", "min", "max"]].round(4))
+    print(panel[arm_cols()].describe().T[["mean", "std", "min", "max"]].round(4))
     print(f"saved {len(panel):,} rows -> {out}")

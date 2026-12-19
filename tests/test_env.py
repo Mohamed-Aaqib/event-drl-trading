@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from stable_baselines3.common.env_checker import check_env
 
 from src.baselines.rules import momentum
@@ -7,13 +8,14 @@ from src.env.timing import backtest, tradable_mask
 from tests.synth import COLS, COST, TEST_END, TEST_START, W, make_env, synthetic
 
 
-def test_passes_sb3_env_checker():
-    _, _, p = synthetic()
-    check_env(make_env(p, train=True, episode_len=60))
+@pytest.mark.parametrize("arm", list(CONFIG["arms"]))
+def test_passes_sb3_env_checker(arm):
+    *_, p = synthetic()
+    check_env(make_env(p, train=True, episode_len=60, cols=CONFIG["arms"][arm]))
 
 
 def test_seeded_runs_are_identical():
-    _, _, p = synthetic()
+    *_, p = synthetic()
 
     def run():
         env = make_env(p, train=True, episode_len=60)
@@ -27,7 +29,7 @@ def test_seeded_runs_are_identical():
 
 
 def test_env_reward_equals_backtest():
-    _, _, p = synthetic()
+    *_, p = synthetic()
     env = make_env(p)
     env.reset(options={"ticker": "XLE"})
     g = p[p["ticker"] == "XLE"].sort_values("date").reset_index(drop=True)
@@ -39,7 +41,7 @@ def test_env_reward_equals_backtest():
 
 
 def test_observation_layout():
-    _, _, p = synthetic()
+    *_, p = synthetic()
     env = make_env(p)
     obs, _ = env.reset(options={"ticker": "USO"})
     assert obs.shape == env.observation_space.shape

@@ -45,13 +45,25 @@ def make_fred(seed: int = 1) -> pd.DataFrame:
     return df
 
 
+def make_events(seed: int = 2) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    days = pd.date_range("2020-11-01", "2022-08-31", freq="D")
+    n = len(days)
+    ev = rng.integers(100_000, 200_000, n)
+    return pd.DataFrame({"bucket_day": days.tz_localize("UTC"), "n_events": ev,
+                         "avg_tone": rng.normal(-2, 0.3, n), "avg_goldstein": rng.normal(0.5, 0.2, n),
+                         "min_goldstein": -10.0,
+                         "n_conflict": (ev * rng.uniform(0.05, 0.12, n)).astype(int),
+                         "n_sanctions": (ev * rng.uniform(0.001, 0.004, n)).astype(int)})
+
+
 @cache
 def synthetic():
-    prices, fred = make_prices(), make_fred()
-    return prices, fred, build_panel(prices, fred)
+    prices, fred, events = make_prices(), make_fred(), make_events()
+    return prices, fred, events, build_panel(prices, fred, events)
 
 
-def make_env(panel, scaler=None, train=False, episode_len=None) -> TradingEnv:
-    scaler = scaler or fit_scaler(panel, COLS, TRAIN_START, TEST_START)
+def make_env(panel, scaler=None, train=False, episode_len=None, cols=COLS) -> TradingEnv:
+    scaler = scaler or fit_scaler(panel, cols, TRAIN_START, TEST_START)
     start, end = (TRAIN_START, TEST_START) if train else (TEST_START, TEST_END)
-    return TradingEnv(panel, COLS, start, end, scaler, window=W, cost_bps=COST, episode_len=episode_len)
+    return TradingEnv(panel, cols, start, end, scaler, window=W, cost_bps=COST, episode_len=episode_len)

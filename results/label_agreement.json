@@ -1,0 +1,8 @@
+{
+  "n": 100,
+  "accuracy": 0.91,
+  "cohen_kappa": 0.8475093188749576,
+  "macro_f1": 0.8586691086691086,
+  "teacher": "Claude Haiku 5.5",
+  "reference": "Claude Opus 5.5"
+}
