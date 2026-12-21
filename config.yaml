@@ -55,7 +55,7 @@ labels:
 
 classifier:
   base_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-  model_dir: models/minilm
+  model_dir: models/minilm_lr1e4
   onnx_dir: models/onnx
   max_len: 64
   latency_runs: 1000
