@@ -27,10 +27,10 @@ def test_fred_published_before_decision_day():
 def test_features_ignore_the_future():
     # truncating the raw inputs must leave every earlier feature untouched; centred windows,
     # back-fills or full-sample normalisation would all break this
-    prices, fred, events, full = synthetic()
+    prices, fred, events, news, full = synthetic()
     cut_utc = CUT.tz_localize("UTC")
     cut = build_panel(prices[prices["date"] <= CUT], fred[fred["obs_date"] <= cut_utc],
-                      events[events["bucket_day"] <= cut_utc])
+                      events[events["bucket_day"] <= cut_utc], news[news["bucket_day"] <= cut_utc])
     cols = arm_cols() + ["mom_sig", "fred_obs_date"]
     a = full[full["date"] <= CUT].set_index(["ticker", "date"])[cols]
     b = cut.set_index(["ticker", "date"])[cols]
@@ -48,10 +48,10 @@ def test_train_labels_end_before_test_starts():
 
 
 def test_env_never_reads_the_future():
-    prices, fred, events, pa = synthetic()
+    prices, fred, events, news, pa = synthetic()
     shocked = prices.copy()
     shocked.loc[shocked["date"] > CUT, ["open", "high", "low", "close"]] *= 1.5
-    pb = build_panel(shocked, fred, events)
+    pb = build_panel(shocked, fred, events, news)
     scaler = fit_scaler(pa, COLS, TRAIN_START, TEST_START)
 
     def rollout(panel):

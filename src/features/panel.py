@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import CONFIG, ROOT
+from src.features.event_vector import event_vector
 from src.features.gdelt_daily import gdelt_features
 
 RAW = ROOT / CONFIG["paths"]["raw"]
@@ -84,11 +85,19 @@ def add_gdelt_features(df: pd.DataFrame, events: pd.DataFrame, cfg: dict) -> pd.
     return out
 
 
-def build_panel(prices: pd.DataFrame, fred: pd.DataFrame, events: pd.DataFrame,
+def add_event_features(df: pd.DataFrame, news: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    n = news.copy()
+    n["bucket_day"] = _naive_day(n["bucket_day"])
+    feats = event_vector(n, df["date"], cfg["event_vector"]["half_lives"], cfg["gdelt"]["headlines_per_day"])
+    return df.merge(feats, on="date", how="left")
+
+
+def build_panel(prices: pd.DataFrame, fred: pd.DataFrame, events: pd.DataFrame, news: pd.DataFrame,
                 cfg: dict = CONFIG) -> pd.DataFrame:
     df = add_price_features(prices, cfg["baselines"]["momentum_lookback"])
     df = add_macro_features(df, fred, cfg["features"]["fred_lag_days"])
     df = add_gdelt_features(df, events, cfg)
+    df = add_event_features(df, news, cfg)
     feats = arm_cols(cfg)
     # every arm trades exactly the same rows, so a later-starting news feature trims the price arm too
     df = df.dropna(subset=feats + ["mom_sig"]).reset_index(drop=True)
@@ -101,7 +110,8 @@ def load_panel() -> pd.DataFrame:
 
 if __name__ == "__main__":
     panel = build_panel(pd.read_parquet(RAW / "prices.parquet"), pd.read_parquet(RAW / "fred.parquet"),
-                        pd.read_parquet(RAW / "gdelt_events_daily_full.parquet"))
+                        pd.read_parquet(RAW / "gdelt_events_daily_full.parquet"),
+                        pd.read_parquet(PROCESSED / "headline_classes.parquet"))
     PROCESSED.mkdir(parents=True, exist_ok=True)
     out = PROCESSED / "panel.parquet"
     panel.to_parquet(out, index=False)

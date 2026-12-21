@@ -53,8 +53,22 @@ labels:
   n_gold: 100
   classes: [escalation, supply_disruption, sanctions, ceasefire, other]
 
+classifier:
+  base_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  model_dir: models/minilm
+  onnx_dir: models/onnx
+  max_len: 64
+  latency_runs: 1000
+
+event_vector:
+  half_lives: [1, 3, 7]
+
 # "price" means no news, not no market data: VIX and Brent stay in every arm so the arms differ only by news
 arms:
   price: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5]
   gdelt: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5,
           g_tone_z, g_gold_z, g_conflict_z, g_sanction_z, g_volume_z]
+  event: [r1, vol20, mom20, mom60, vix_z, vix_chg5, brent_chg5,
+          ev_escalation_1d, ev_supply_disruption_1d, ev_sanctions_1d, ev_ceasefire_1d,
+          ev_escalation_3d, ev_supply_disruption_3d, ev_sanctions_3d, ev_ceasefire_3d,
+          ev_escalation_7d, ev_supply_disruption_7d, ev_sanctions_7d, ev_ceasefire_7d]

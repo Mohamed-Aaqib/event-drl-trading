@@ -57,10 +57,19 @@ def make_events(seed: int = 2) -> pd.DataFrame:
                          "n_sanctions": (ev * rng.uniform(0.001, 0.004, n)).astype(int)})
 
 
+def make_news(seed: int = 3) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    days = pd.date_range("2020-11-01", "2022-08-31", freq="D").repeat(20)
+    p = rng.dirichlet(np.ones(5), len(days))
+    df = pd.DataFrame(p, columns=[f"p_{c}" for c in CONFIG["labels"]["classes"]])
+    df.insert(0, "bucket_day", days.tz_localize("UTC"))
+    return df
+
+
 @cache
 def synthetic():
-    prices, fred, events = make_prices(), make_fred(), make_events()
-    return prices, fred, events, build_panel(prices, fred, events)
+    prices, fred, events, news = make_prices(), make_fred(), make_events(), make_news()
+    return prices, fred, events, news, build_panel(prices, fred, events, news)
 
 
 def make_env(panel, scaler=None, train=False, episode_len=None, cols=COLS) -> TradingEnv:
