@@ -1,0 +1,24 @@
+{
+  "run_id": "dqn_price_2024_s1",
+  "algo": "dqn",
+  "arm": "price",
+  "fold": "2024",
+  "seed": 1,
+  "timesteps": 80000,
+  "train_sec": 112.7,
+  "obs_dim": 147,
+  "test_days": 1500,
+  "mean_sharpe": -0.3588143803107597,
+  "mean_total_ret": -0.03898277346287767,
+  "mean_max_dd": -0.14321350382062567,
+  "mean_turnover": 0.26266666666666666,
+  "mean_exposure": 0.39266666666666666,
+  "sharpe_by_ticker": {
+    "GLD": -0.8848,
+    "ITA": 0.1724,
+    "JETS": -0.2297,
+    "LMT": -0.549,
+    "USO": 0.6091,
+    "XLE": -1.2709
+  }
+}

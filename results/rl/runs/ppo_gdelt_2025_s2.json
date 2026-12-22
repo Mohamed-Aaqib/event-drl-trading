@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_gdelt_2025_s2",
+  "algo": "ppo",
+  "arm": "gdelt",
+  "fold": "2025",
+  "seed": 2,
+  "timesteps": 80000,
+  "train_sec": 205.9,
+  "obs_dim": 247,
+  "test_days": 1488,
+  "mean_sharpe": 0.20092730256487001,
+  "mean_total_ret": 0.012517939116010587,
+  "mean_max_dd": -0.1799657381078573,
+  "mean_turnover": 0.33534946236559143,
+  "mean_exposure": 0.5356182795698924,
+  "sharpe_by_ticker": {
+    "GLD": 1.7832,
+    "ITA": 0.6088,
+    "JETS": -0.1042,
+    "LMT": -0.6015,
+    "USO": -0.7761,
+    "XLE": 0.2955
+  }
+}

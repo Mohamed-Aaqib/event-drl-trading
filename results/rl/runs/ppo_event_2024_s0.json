@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_event_2024_s0",
+  "algo": "ppo",
+  "arm": "event",
+  "fold": "2024",
+  "seed": 0,
+  "timesteps": 80000,
+  "train_sec": 63.3,
+  "obs_dim": 387,
+  "test_days": 1500,
+  "mean_sharpe": 0.3770062453367397,
+  "mean_total_ret": 0.03496836094648503,
+  "mean_max_dd": -0.11764966940752514,
+  "mean_turnover": 0.24933333333333332,
+  "mean_exposure": 0.3606666666666667,
+  "sharpe_by_ticker": {
+    "GLD": 0.931,
+    "ITA": 0.6197,
+    "JETS": 0.7863,
+    "LMT": -0.5634,
+    "USO": -0.5531,
+    "XLE": 1.0417
+  }
+}

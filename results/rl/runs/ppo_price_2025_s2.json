@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_price_2025_s2",
+  "algo": "ppo",
+  "arm": "price",
+  "fold": "2025",
+  "seed": 2,
+  "timesteps": 80000,
+  "train_sec": 220.0,
+  "obs_dim": 147,
+  "test_days": 1488,
+  "mean_sharpe": 0.725238107578772,
+  "mean_total_ret": 0.11398773642616981,
+  "mean_max_dd": -0.16430230133066384,
+  "mean_turnover": 0.23521505376344087,
+  "mean_exposure": 0.5739247311827956,
+  "sharpe_by_ticker": {
+    "GLD": 2.5401,
+    "ITA": 1.5143,
+    "JETS": 0.0429,
+    "LMT": 0.4859,
+    "USO": -0.2321,
+    "XLE": 0.0003
+  }
+}

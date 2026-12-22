@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_price_2024_s2",
+  "algo": "ppo",
+  "arm": "price",
+  "fold": "2024",
+  "seed": 2,
+  "timesteps": 80000,
+  "train_sec": 101.3,
+  "obs_dim": 147,
+  "test_days": 1500,
+  "mean_sharpe": -0.10905268044261886,
+  "mean_total_ret": -0.023120703751726906,
+  "mean_max_dd": -0.18138897798527712,
+  "mean_turnover": 0.26666666666666666,
+  "mean_exposure": 0.592,
+  "sharpe_by_ticker": {
+    "GLD": 1.0389,
+    "ITA": -0.0992,
+    "JETS": 1.2021,
+    "LMT": -0.7754,
+    "USO": -0.503,
+    "XLE": -1.5177
+  }
+}

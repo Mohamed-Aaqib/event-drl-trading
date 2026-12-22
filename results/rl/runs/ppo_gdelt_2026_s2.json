@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_gdelt_2026_s2",
+  "algo": "ppo",
+  "arm": "gdelt",
+  "fold": "2026",
+  "seed": 2,
+  "timesteps": 80000,
+  "train_sec": 512.0,
+  "obs_dim": 247,
+  "test_days": 1434,
+  "mean_sharpe": 0.6538064324205797,
+  "mean_total_ret": 0.18012792673949451,
+  "mean_max_dd": -0.1920808190641039,
+  "mean_turnover": 0.2587168758716876,
+  "mean_exposure": 0.5292887029288703,
+  "sharpe_by_ticker": {
+    "GLD": -0.4851,
+    "ITA": 0.2223,
+    "JETS": 1.2288,
+    "LMT": 0.9768,
+    "USO": 1.9269,
+    "XLE": 0.0531
+  }
+}

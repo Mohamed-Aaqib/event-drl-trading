@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_event_2025_s2",
+  "algo": "ppo",
+  "arm": "event",
+  "fold": "2025",
+  "seed": 2,
+  "timesteps": 80000,
+  "train_sec": 265.1,
+  "obs_dim": 387,
+  "test_days": 1488,
+  "mean_sharpe": 1.3547971514463504,
+  "mean_total_ret": 0.26227284668091916,
+  "mean_max_dd": -0.14687765351497753,
+  "mean_turnover": 0.30779569892473113,
+  "mean_exposure": 0.5194892473118279,
+  "sharpe_by_ticker": {
+    "GLD": 2.5693,
+    "ITA": 2.0816,
+    "JETS": 1.0801,
+    "LMT": 1.3296,
+    "USO": 0.5361,
+    "XLE": 0.5321
+  }
+}

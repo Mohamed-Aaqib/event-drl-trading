@@ -1,0 +1,24 @@
+{
+  "run_id": "ppo_price_2026_s1",
+  "algo": "ppo",
+  "arm": "price",
+  "fold": "2026",
+  "seed": 1,
+  "timesteps": 80000,
+  "train_sec": 783.1,
+  "obs_dim": 147,
+  "test_days": 1434,
+  "mean_sharpe": -0.3864740738758426,
+  "mean_total_ret": -0.09200951749515085,
+  "mean_max_dd": -0.27534608543015743,
+  "mean_turnover": 0.3389121338912134,
+  "mean_exposure": 0.5237099023709902,
+  "sharpe_by_ticker": {
+    "GLD": -0.7794,
+    "ITA": -0.6297,
+    "JETS": -1.1207,
+    "LMT": -0.4675,
+    "USO": 0.1794,
+    "XLE": 0.499
+  }
+}

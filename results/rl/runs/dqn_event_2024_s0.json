@@ -1,0 +1,24 @@
+{
+  "run_id": "dqn_event_2024_s0",
+  "algo": "dqn",
+  "arm": "event",
+  "fold": "2024",
+  "seed": 0,
+  "timesteps": 80000,
+  "train_sec": 81.2,
+  "obs_dim": 387,
+  "test_days": 1500,
+  "mean_sharpe": 1.7075075732090597,
+  "mean_total_ret": 0.28367900451549555,
+  "mean_max_dd": -0.08501069773497079,
+  "mean_turnover": 0.20533333333333334,
+  "mean_exposure": 0.6573333333333334,
+  "sharpe_by_ticker": {
+    "GLD": 2.3817,
+    "ITA": 2.4551,
+    "JETS": 1.9153,
+    "LMT": 0.787,
+    "USO": 1.7902,
+    "XLE": 0.9157
+  }
+}

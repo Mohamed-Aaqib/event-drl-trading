@@ -1,0 +1,24 @@
+{
+  "run_id": "dqn_price_2026_s1",
+  "algo": "dqn",
+  "arm": "price",
+  "fold": "2026",
+  "seed": 1,
+  "timesteps": 80000,
+  "train_sec": 1823.0,
+  "obs_dim": 147,
+  "test_days": 1434,
+  "mean_sharpe": 0.13082247183097642,
+  "mean_total_ret": 0.025574233971811227,
+  "mean_max_dd": -0.15931031465867532,
+  "mean_turnover": 0.2635983263598326,
+  "mean_exposure": 0.31101813110181314,
+  "sharpe_by_ticker": {
+    "GLD": 0.7318,
+    "ITA": -0.5536,
+    "JETS": -0.7727,
+    "LMT": 0.4172,
+    "USO": 1.4265,
+    "XLE": -0.4643
+  }
+}

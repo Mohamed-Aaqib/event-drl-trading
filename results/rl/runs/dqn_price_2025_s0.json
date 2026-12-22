@@ -1,0 +1,24 @@
+{
+  "run_id": "dqn_price_2025_s0",
+  "algo": "dqn",
+  "arm": "price",
+  "fold": "2025",
+  "seed": 0,
+  "timesteps": 80000,
+  "train_sec": 192.8,
+  "obs_dim": 147,
+  "test_days": 1488,
+  "mean_sharpe": 0.7138257974886798,
+  "mean_total_ret": 0.10322767920158203,
+  "mean_max_dd": -0.10644653097804756,
+  "mean_turnover": 0.27217741935483875,
+  "mean_exposure": 0.4112903225806452,
+  "sharpe_by_ticker": {
+    "GLD": 1.3887,
+    "ITA": 1.4738,
+    "JETS": 0.5906,
+    "LMT": 0.2082,
+    "USO": 0.5286,
+    "XLE": 0.0931
+  }
+}
