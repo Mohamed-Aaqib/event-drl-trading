@@ -1,0 +1,8 @@
+strategy,type,method,exposure,turnover,days_between_switches
+buy_hold,rule,always long: position 1 every day,1.0,0.004,245.572
+momentum,rule,"long when the 126-day log return > 0, else flat",0.735,0.04,25.188
+ppo_price,PPO,"learned long/flat from price, VIX and Brent only",0.566,0.285,3.514
+ppo_gdelt,PPO,learned long/flat from price + GDELT tone/Goldstein/event counts,0.501,0.352,2.842
+ppo_event,PPO,learned long/flat from price + classifier event vector (1/3/7-day decay),0.533,0.255,3.927
+dqn_price,DQN,"learned long/flat from price, VIX and Brent only",0.377,0.271,3.691
+dqn_event,DQN,learned long/flat from price + classifier event vector (1/3/7-day decay),0.511,0.226,4.416

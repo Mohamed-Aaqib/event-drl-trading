@@ -1,0 +1,8 @@
+strategy,sharpe_0bps,sharpe_10bps,sharpe_20bps
+buy_hold,0.7831,0.7788,0.7745
+momentum,0.358,0.305,0.2521
+ppo_price,0.5441,0.1478,-0.2469
+ppo_gdelt,0.7318,0.1807,-0.3692
+ppo_event,0.922,0.5457,0.1696
+dqn_price,0.6308,0.1627,-0.3037
+dqn_event,0.95,0.6191,0.2883

@@ -1,0 +1,7 @@
+a,b,diff,lo,hi,share_above_0
+ppo_event,ppo_price,0.6083,-0.1372,1.3247,0.9485
+ppo_gdelt,ppo_price,0.0703,-0.6051,0.7242,0.5915
+ppo_event,ppo_gdelt,0.538,-0.2441,1.2425,0.927
+dqn_event,dqn_price,0.7064,-0.1668,1.5976,0.9475
+ppo_event,buy_hold,-0.34,-1.0874,0.3584,0.1475
+dqn_event,buy_hold,-0.0479,-0.6902,0.5179,0.4305

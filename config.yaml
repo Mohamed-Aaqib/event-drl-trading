@@ -87,3 +87,9 @@ rl:
   dqn: {learning_rate: 1.0e-4, buffer_size: 50000, learning_starts: 5000, batch_size: 128,
         gamma: 0.95, train_freq: 4, target_update_interval: 2000,
         exploration_fraction: 0.3, exploration_final_eps: 0.02}
+
+report:
+  dir: results/report
+  costs_bps: [0, 10, 20]
+  n_boot: 2000
+  block: 10                   # bootstrap block length in trading days (~2 weeks)
