@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        # torch is pinned as 2.15.0+cpu, which only the PyTorch CPU index serves
+        run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Run tests
+        # data/ and models/ are git-ignored, so CI runs on the synthetic panel in tests/synth.py;
+        # the one test that needs real GDELT data skips itself
+        run: python -m pytest -q -rs
