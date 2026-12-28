@@ -9,7 +9,8 @@ import pandas as pd
 
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 # colour = arm, line style = algorithm, so no two lines differ by colour alone
-ARM_COLOR = {"price": "#257de0", "gdelt": "#f47230", "event": "#00b894"}
+ARM_COLOR = {"price": "#257de0", "gdelt": "#f47230", "event": "#00b894",
+             "ensemble": "#8e44ad", "ens_graph": "#c0392b"}
 ALGO_LS = {"ppo": "-", "dqn": "-."}
 BASE_STYLE = {"buy_hold": {"color": INK, "ls": "--"}, "momentum": {"color": INK2, "ls": ":"}}
 

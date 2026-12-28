@@ -16,7 +16,7 @@ REPORT = ROOT / CONFIG["report"]["dir"]
 CLASSES = CONFIG["labels"]["classes"]
 GROUPS = {"Oil": ["USO", "XLE"], "Defence": ["LMT", "ITA"], "Gold and airlines": ["GLD", "JETS"]}
 RULES = {"buy_hold", "momentum"}
-DEFAULT = ["buy_hold", "ppo_price", "ppo_event", "dqn_event"]
+DEFAULT = ["buy_hold", "ppo_price", "ppo_event", "dqn_event", "dqn_ens_graph"]
 TEST_START = pd.Timestamp(f"{CONFIG['backtest']['test_years'][0]}-01-01")
 
 st.set_page_config(page_title="Event-driven DRL trading", layout="wide")

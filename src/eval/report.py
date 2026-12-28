@@ -10,11 +10,14 @@ from src.eval.metrics import max_drawdown, sharpe, summarize
 from src.eval.plots import cost_sensitivity, equity_curves, sharpe_diff_intervals
 from src.features.panel import load_panel
 
-ORDER = ["buy_hold", "momentum", "ppo_price", "ppo_gdelt", "ppo_event", "dqn_price", "dqn_event"]
+ORDER = ["buy_hold", "momentum", "ppo_price", "ppo_gdelt", "ppo_event", "dqn_price", "dqn_event", "dqn_ensemble",
+         "dqn_ens_graph"]
 METRICS = ["ann_ret", "sharpe", "sortino", "max_dd", "turnover", "exposure"]
 # the research question first (does news help the same agent?), then "does it beat holding?"
 COMPARE = [("ppo_event", "ppo_price"), ("ppo_gdelt", "ppo_price"), ("ppo_event", "ppo_gdelt"),
-           ("dqn_event", "dqn_price"), ("ppo_event", "buy_hold"), ("dqn_event", "buy_hold")]
+           ("dqn_event", "dqn_price"), ("ppo_event", "buy_hold"), ("dqn_event", "buy_hold"),
+           ("dqn_ensemble", "dqn_event"), ("dqn_ensemble", "buy_hold"),
+           ("dqn_ens_graph", "dqn_ensemble"), ("dqn_ens_graph", "buy_hold")]
 EQUITY = ["buy_hold", "momentum", "ppo_price", "ppo_gdelt", "ppo_event"]
 
 LOOKBACK = CONFIG["baselines"]["momentum_lookback"]
@@ -26,6 +29,8 @@ STRATEGIES = {
     "ppo_event": ("PPO", "learned long/flat from price + classifier event vector (1/3/7-day decay)"),
     "dqn_price": ("DQN", "learned long/flat from price, VIX and Brent only"),
     "dqn_event": ("DQN", "learned long/flat from price + classifier event vector (1/3/7-day decay)"),
+    "dqn_ensemble": ("DQN", "dqn_event's 3 seeds combined: flat only when all 3 are flat"),
+    "dqn_ens_graph": ("DQN", "dqn_ensemble, but an exit is kept only if a correlation-linked ticker also exits"),
 }
 
 

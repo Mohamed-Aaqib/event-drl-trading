@@ -4,6 +4,7 @@ from src.baselines.rules import buy_and_hold, momentum
 from src.config import CONFIG, ROOT
 from src.env.folds import make_folds
 from src.env.timing import tradable_mask
+from src.rl.ensemble import ensemble_daily
 
 TRADES_DIR = ROOT / CONFIG["rl"]["results_dir"] / "trades"
 RULES = {"buy_hold": buy_and_hold, "momentum": momentum}
@@ -35,8 +36,9 @@ def baseline_daily(panel: pd.DataFrame, cfg: dict = CONFIG) -> pd.DataFrame:
 
 
 def load_daily(panel: pd.DataFrame, cfg: dict = CONFIG) -> pd.DataFrame:
-    # one row per strategy x fold x seed x ticker x test day; baselines get seed 0
-    d = pd.concat([baseline_daily(panel, cfg), rl_daily()], ignore_index=True)
+    # one row per strategy x fold x seed x ticker x test day; baselines and the ensemble get seed 0
+    rl = rl_daily()
+    d = pd.concat([baseline_daily(panel, cfg), rl, ensemble_daily(rl, panel, cfg)], ignore_index=True)
     d["pos"] = d["pos"].astype(float)
     return d.sort_values(KEYS + ["date"]).reset_index(drop=True)
 

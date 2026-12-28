@@ -88,6 +88,12 @@ rl:
         gamma: 0.95, train_freq: 4, target_update_interval: 2000,
         exploration_fraction: 0.3, exploration_final_eps: 0.02}
 
+# combines the saved test trades of one agent's rl.seeds: no retraining
+ensemble:
+  base: dqn_event             # the strongest single agent at 10 bps
+  link_threshold: 0.3         # graph consensus: tickers are linked above this return correlation
+  link_lookback: 252          # sessions of returns before each month that set its links
+
 report:
   dir: results/report
   costs_bps: [0, 10, 20]
